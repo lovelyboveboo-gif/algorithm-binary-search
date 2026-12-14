@@ -13,6 +13,28 @@
 */
 
 // Start coding here
+function updateStudentScore(studentsInfo, targetStudent, addScore) {
+  let left = 0;
+  let right = studentsInfo.length - 1;
+
+  while (left <= right) {
+    const middle = Math.floor((left + right) / 2);
+    const student = studentsInfo[middle];
+
+    if (student.name === targetStudent) {
+      student.score += addScore;
+      return `${targetStudent} score is now ${student.score}`;
+    }
+
+    if (student.name < targetStudent) {
+      left = middle + 1; // ตัดครึ่งซ้ายทิ้ง
+    } else {
+      right = middle - 1; // ตัดครึ่งขวาทิ้ง
+    }
+  }
+
+  return `Not found ${targetStudent} on the list`;
+}
 
 const studentsInfo = [
   { name: "Alice", age: 14, classNumber: 8, score: 70 },

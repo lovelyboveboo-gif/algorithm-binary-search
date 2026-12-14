@@ -10,7 +10,28 @@
 */
 
 // Start coding here
+function findNumberIndex(numbers, targetNumber) {
+  let left = 0;
+  let right = numbers.length - 1;
+
+  while (left <= right) {
+    const middle = Math.floor((left + right) / 2);
+
+    if (numbers[middle] === targetNumber) {
+      return middle;
+    }
+
+    if (numbers[middle] < targetNumber) {
+      left = middle + 1; // ตัดครึ่งซ้ายทิ้ง
+    } else {
+      right = middle - 1; // ตัดครึ่งขวาทิ้ง
+    }
+  }
+
+  return -1;
+}
 
 const sortedNumbers = [5, 12, 18, 23, 34, 45, 56, 67, 78, 89];
 console.log(findNumberIndex(sortedNumbers, 67)); // 7
 console.log(findNumberIndex(sortedNumbers, 10)); // -1
+

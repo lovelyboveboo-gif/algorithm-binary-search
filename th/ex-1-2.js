@@ -10,6 +10,27 @@
 */
 
 // Start coding here
+function findTargetStudent(studentsInfo, targetStudent) {
+  let left = 0;
+  let right = studentsInfo.length - 1;
+
+  while (left <= right) {
+    const middle = Math.floor((left + right) / 2);
+    const middleName = studentsInfo[middle].name;
+
+    if (middleName === targetStudent) {
+      return middle;
+    }
+
+    if (middleName < targetStudent) {
+      left = middle + 1; // ตัดครึ่งซ้ายทิ้ง
+    } else {
+      right = middle - 1; // ตัดครึ่งขวาทิ้ง
+    }
+  }
+
+  return -1;
+}
 
 const studentsInfo = [
   { name: "Alice", age: 14, classNumber: 8, favoriteSubject: "Math" },
